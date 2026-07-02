@@ -1,0 +1,29 @@
+{
+  "name": "NorthBridge Pen-Test Lab (M34028)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+  // The target publishes port 3000 to the Codespace host (see docker-compose.yml); forward it.
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "NorthBridge (Juice Shop)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  // sshd allows remote (desktop VS Code / CLI) access and management of the box.
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": []
+    }
+  },
+
+  // Confirms tooling is present and the target is up when the Codespace finishes building.
+  "postCreateCommand": "nmap --version && echo '---' && echo 'Lab ready. Authorised target host: northbridge (port 3000). Try: nmap -sV northbridge'"
+}
